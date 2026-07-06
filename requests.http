@@ -1,0 +1,54 @@
+### Variáveis
+@baseUrl = http://localhost:8080
+@token = {{login.response.body.token}}
+
+### 1. Login (gera o token JWT)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin"
+}
+
+### 2. Listar livros (público, não precisa de token)
+GET {{baseUrl}}/livros
+
+### 3. Buscar livro por id (público)
+GET {{baseUrl}}/livros/1
+
+### 4. Criar livro (precisa de token ADMIN, gerado no passo 1)
+# @name criarLivro
+POST {{baseUrl}}/livros
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titulo": "Dom Casmurro",
+  "isbn": "9788535902778",
+  "anoPublicacao": 1899,
+  "editoraId": 1,
+  "resumoTexto": "Romance de Machado de Assis sobre ciúme e dúvida."
+}
+
+### 5. Atualizar livro (precisa de token ADMIN)
+PUT {{baseUrl}}/livros/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titulo": "Dom Casmurro - Edição Revisada",
+  "isbn": "9788535902778",
+  "anoPublicacao": 1900,
+  "editoraId": 1,
+  "resumoTexto": "Romance de Machado de Assis sobre ciúme e dúvida (edição revisada)."
+}
+
+### 6. Adicionar autor ao livro (precisa de token ADMIN)
+POST {{baseUrl}}/livros/1/autores/1
+Authorization: Bearer {{token}}
+
+### 7. Deletar livro (precisa de token ADMIN)
+DELETE {{baseUrl}}/livros/1
+Authorization: Bearer {{token}}
